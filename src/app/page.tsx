@@ -16,7 +16,6 @@ import {
   ShieldCheck,
   Clock3,
   CheckCircle2,
-  Phone,
   X,
 } from "lucide-react";
 import { useState } from "react";
@@ -125,7 +124,7 @@ export default function Home() {
           <p>Reach out to Ashu Cyber to confirm service availability, requirements and charges.</p>
         </div>
         <div className="contact-actions">
-          <a href="mailto:" className="button-primary"><MessageCircle size={17} /> Contact the centre</a>
+          <a href="#services" className="button-primary"><MessageCircle size={17} /> Contact the centre</a>
           <span className="contact-note">Shop phone, WhatsApp and address will be added after confirmation from the owner.</span>
         </div>
       </section>
