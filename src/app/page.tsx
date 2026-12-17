@@ -1,139 +1,70 @@
 "use client";
 
 import Link from "next/link";
-import {
-  ArrowDownRight,
-  ArrowRight,
-  ArrowUpRight,
-  FileText,
-  Fingerprint,
-  MapPinned,
-  Printer,
-  GraduationCap,
-  Search,
-  Menu,
-  MessageCircle,
-  ShieldCheck,
-  Clock3,
-  CheckCircle2,
-  X,
-} from "lucide-react";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, FileText, Fingerprint, MapPinned, Printer, GraduationCap, Search, Menu, MessageCircle, ShieldCheck, Clock3, CheckCircle2, X, ScanLine, ClipboardList, ChevronRight } from "lucide-react";
 import { useState } from "react";
 
 const services = [
-  { number: "01", slug: "pan-identity", title: "PAN & Identity", description: "Assistance with PAN applications, corrections and identity-related documentation.", icon: Fingerprint },
-  { number: "02", slug: "land-property", title: "Land & Property", description: "Help accessing land records, 7/12 extracts and property documentation.", icon: MapPinned },
-  { number: "03", slug: "online-applications", title: "Online Applications", description: "Support with eligible government forms, registrations and online applications.", icon: FileText },
-  { number: "04", slug: "print-xerox", title: "Print & Xerox", description: "Photocopying, colour printing, scanning and document preparation.", icon: Printer },
-  { number: "05", slug: "education-jobs", title: "Education & Jobs", description: "Assistance with admissions, scholarships, examinations and job applications.", icon: GraduationCap },
-  { number: "06", slug: "other-services", title: "Other Digital Services", description: "Tell us what you need and our team will confirm whether we can help.", icon: Search },
+  { number: "01", slug: "pan-identity", title: "PAN & Identity", description: "Assistance with PAN applications, corrections and identity-related documentation.", icon: Fingerprint, tag: "IDENTITY" },
+  { number: "02", slug: "land-property", title: "Land & Property", description: "Help accessing land records, 7/12 extracts and property documentation.", icon: MapPinned, tag: "DOCUMENTS" },
+  { number: "03", slug: "online-applications", title: "Online Applications", description: "Support with eligible government forms, registrations and online applications.", icon: FileText, tag: "ONLINE" },
+  { number: "04", slug: "print-xerox", title: "Print & Xerox", description: "Photocopying, colour printing, scanning and document preparation.", icon: Printer, tag: "PRINT" },
+  { number: "05", slug: "education-jobs", title: "Education & Jobs", description: "Assistance with admissions, scholarships, examinations and job applications.", icon: GraduationCap, tag: "STUDENT" },
+  { number: "06", slug: "other-services", title: "Other Digital Services", description: "Tell us what you need and our team will confirm whether we can help.", icon: Search, tag: "MORE" },
 ];
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-
   return (
     <main>
       <header className="navbar">
-        <Link href="/" className="brand" aria-label="Ashu Cyber home">
-          <span className="brand-mark">A.</span>
-          <span>ASHU<span className="brand-light">CYBER</span></span>
-        </Link>
-
+        <Link href="/" className="brand" aria-label="Ashu Cyber home"><span className="brand-mark">A<span>.</span></span><span className="brand-name">ASHU<span className="brand-light">CYBER</span></span></Link>
         <nav className={`nav-links ${menuOpen ? "nav-links-open" : ""}`}>
-          <a href="#services" onClick={() => setMenuOpen(false)}>Services</a>
-          <a href="#about" onClick={() => setMenuOpen(false)}>About us</a>
-          <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+          <a href="#services" onClick={() => setMenuOpen(false)}>Services</a><a href="#about" onClick={() => setMenuOpen(false)}>Our approach</a><a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
         </nav>
-
-        <div className="nav-right">
-          <span className="language-label" title="More languages will be enabled in a later release">EN</span>
-          <a className="nav-cta" href="#contact">Get assistance <ArrowUpRight size={16} /></a>
-          <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"}>
-            {menuOpen ? <X size={23} /> : <Menu size={23} />}
-          </button>
-        </div>
+        <div className="nav-right"><span className="language-label">EN</span><a className="nav-cta" href="#contact">Get assistance <ArrowUpRight size={16} /></a><button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"}>{menuOpen ? <X size={23} /> : <Menu size={23} />}</button></div>
       </header>
 
       <section className="hero">
         <div className="hero-content">
           <div className="eyebrow"><span className="status-dot" /> YOUR LOCAL DIGITAL SERVICE CENTRE</div>
-          <h1>Your work.<br /><span>Made simpler.</span></h1>
-          <p className="hero-description">From online applications to important documents, get the digital assistance you need — all in one place.</p>
-          <div className="hero-actions">
-            <a href="#services" className="button-primary">Explore services <ArrowUpRight size={18} /></a>
-            <a href="#contact" className="button-secondary">Talk to us <ArrowDownRight size={18} /></a>
-          </div>
-          <div className="hero-trust"><ShieldCheck size={17} /><span>Friendly assistance. Simple process. Local support.</span></div>
+          <h1>Important work.<br /><span>Made easier.</span></h1>
+          <p className="hero-description">Forms, documents and everyday digital tasks can get complicated. Get clear, helpful assistance with the work that matters.</p>
+          <div className="hero-actions"><a href="#services" className="button-primary">Browse services <ArrowUpRight size={18} /></a><a href="#contact" className="button-secondary">Speak with us <ArrowDownRight size={18} /></a></div>
+          <div className="hero-trust"><ShieldCheck size={17} /><span>Personal guidance, with the next step made clear.</span></div>
         </div>
-
-        <div className="hero-visual" aria-label="Ashu Cyber digital services visual">
-          <div className="visual-topline"><span>ASHU CYBER / SERVICES</span><span>01 — 06</span></div>
-          <div className="visual-center">
-            <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-            <div className="visual-symbol">A<span>.</span></div>
-            <div className="floating-tag tag-top"><FileText size={17} /><span>Digital applications</span></div>
-            <div className="floating-tag tag-bottom"><Printer size={17} /><span>Print & documentation</span></div>
+        <div className="hero-visual" aria-label="A preview of Ashu Cyber service categories">
+          <div className="visual-topline"><span>THE ASHU CYBER DESK</span><span>EST. / DIGITAL HELP</span></div>
+          <div className="desk-heading"><span className="desk-kicker">A LITTLE LESS PAPERWORK.</span><strong>A clearer way<br />to get things done.</strong></div>
+          <div className="desk-list">
+            <div className="desk-row"><span className="desk-row-icon"><FileText size={17}/></span><span><b>Online applications</b><small>Forms & registrations</small></span><ChevronRight size={16}/></div>
+            <div className="desk-row"><span className="desk-row-icon"><ScanLine size={17}/></span><span><b>Document services</b><small>Print, scan & copies</small></span><ChevronRight size={16}/></div>
+            <div className="desk-row"><span className="desk-row-icon"><ClipboardList size={17}/></span><span><b>Records & certificates</b><small>Guidance with documents</small></span><ChevronRight size={16}/></div>
           </div>
-          <div className="visual-bottomline"><span>ONE PLACE. MANY SOLUTIONS.</span><ArrowUpRight size={19} /></div>
+          <div className="visual-bottomline"><span>ONE LOCAL DESK. MANY EVERYDAY TASKS.</span><span className="visual-index">01 / 03</span></div><div className="visual-stamp">A<span>.</span></div>
         </div>
       </section>
 
       <section className="quick-info" aria-label="Our service commitments">
-        <div className="quick-item"><ShieldCheck size={19} /><span>Helpful local assistance</span></div>
-        <div className="quick-item"><Clock3 size={19} /><span>Clear next steps</span></div>
-        <div className="quick-item"><CheckCircle2 size={19} /><span>Multiple service categories</span></div>
-        <div className="quick-item"><MessageCircle size={19} /><span>Personal support</span></div>
+        <div className="quick-item"><ShieldCheck size={19} /><span>Helpful local assistance</span></div><div className="quick-item"><Clock3 size={19} /><span>Clear next steps</span></div><div className="quick-item"><CheckCircle2 size={19} /><span>Multiple service categories</span></div><div className="quick-item"><MessageCircle size={19} /><span>Personal support</span></div>
       </section>
 
       <section className="services-section" id="services">
-        <div className="section-heading">
-          <div><div className="eyebrow"><span className="status-dot" /> WHAT WE OFFER</div><h2>Everything you need.<br /><span>In one place.</span></h2></div>
-          <p>Explore our digital and documentation service categories. Choose a service to see details and what you may need.</p>
-        </div>
-        <div className="services-grid">
-          {services.map((service) => {
-            const Icon = service.icon;
-            return (
-              <Link href={`/services/${service.slug}`} className="service-card" key={service.slug}>
-                <div className="service-top"><span>{service.number} / 06</span><ArrowUpRight size={19} /></div>
-                <div className="service-icon"><Icon size={23} /></div>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-                <div className="service-link">Explore service <ArrowRight size={15} /></div>
-              </Link>
-            );
-          })}
-        </div>
+        <div className="section-heading"><div><div className="eyebrow"><span className="status-dot" /> SERVICES / 01—06</div><h2>One desk.<br /><span>Many solutions.</span></h2></div><div className="section-intro"><p>From essential paperwork to everyday printing, find the kind of help you need. Select a category to explore the details.</p><span className="intro-rule" /></div></div>
+        <div className="services-grid">{services.map((service) => { const Icon = service.icon; return <Link href={`/services/${service.slug}`} className="service-card" key={service.slug}><div className="service-top"><span>{service.number} <i>/ 06</i></span><span className="service-tag">{service.tag}</span></div><div className="service-icon"><Icon size={22} strokeWidth={1.6} /></div><h3>{service.title}</h3><p>{service.description}</p><div className="service-link"><span>Explore category</span><ArrowUpRight size={17} /></div></Link>; })}</div>
       </section>
 
       <section className="about-section" id="about">
-        <div className="about-label"><span className="status-dot" /> WHY ASHU CYBER</div>
-        <div className="about-content">
-          <h2>Less confusion.<br /><span>More convenience.</span></h2>
-          <p>We aim to make everyday digital tasks easier with accessible assistance for applications, documentation and printing. Visit us and let us help you understand the next steps.</p>
-          <a href="#contact" className="about-link">Get in touch <ArrowUpRight size={18} /></a>
-        </div>
-        <div className="about-decoration" aria-hidden="true">A<span>.</span></div>
+        <div className="about-label"><span className="status-dot" /> THE ASHU CYBER APPROACH</div>
+        <div className="about-content"><p className="about-overline">GOOD SERVICE STARTS WITH CLARITY.</p><h2>Less confusion.<br /><span>More confidence.</span></h2><p>Not sure which form to fill or which documents to carry? Start with a conversation. We aim to explain the process, help you prepare, and make your next step easier.</p><a href="#contact" className="about-link">Talk to our team <ArrowUpRight size={18} /></a></div>
+        <div className="about-decoration" aria-hidden="true">A<span>.</span></div><div className="about-side-note">LOCAL SUPPORT<br/>FOR EVERYDAY DIGITAL WORK</div>
       </section>
 
       <section className="contact-section" id="contact">
-        <div>
-          <div className="eyebrow"><span className="status-dot" /> LET&apos;S GET STARTED</div>
-          <h2>Need a hand<br />with something?</h2>
-          <p>Reach out to Ashu Cyber to confirm service availability, requirements and charges.</p>
-        </div>
-        <div className="contact-actions">
-          <a href="#services" className="button-primary"><MessageCircle size={17} /> Contact the centre</a>
-          <span className="contact-note">Shop phone, WhatsApp and address will be added after confirmation from the owner.</span>
-        </div>
+        <div><div className="eyebrow"><span className="status-dot" /> START WITH A CONVERSATION</div><h2>Let&apos;s get your<br /><span>work moving.</span></h2><p>Tell us what you need. We can help confirm whether the service is available and explain the documents and charges involved.</p></div>
+        <div className="contact-actions"><a href="#services" className="button-primary"><MessageCircle size={17} /> Explore available services</a><span className="contact-note">Phone, WhatsApp and shop address will be published once confirmed by the owner.</span></div>
       </section>
-
-      <footer className="footer">
-        <Link href="/" className="brand"><span className="brand-mark">A.</span><span>ASHU<span className="brand-light">CYBER</span></span></Link>
-        <span>Digital services, made simpler.</span>
-        <span>© 2026 Ashu Cyber</span>
-      </footer>
+      <footer className="footer"><Link href="/" className="brand"><span className="brand-mark">A<span>.</span></span><span className="brand-name">ASHU<span className="brand-light">CYBER</span></span></Link><span>Digital assistance, with a human touch.</span><span>© 2026 Ashu Cyber</span></footer>
     </main>
   );
 }
