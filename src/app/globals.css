@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -369,7 +369,6 @@ body { font-family:'Manrope',sans-serif; font-weight:400; letter-spacing:-.015em
 
 
 /* Final type scale: quieter, more breathable, less oversized */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap');
 
 body { font-family:'DM Sans',sans-serif; letter-spacing:0; font-size:14px; }
 .hero h1,.section-heading h2,.about-content h2,.contact-section h2,
