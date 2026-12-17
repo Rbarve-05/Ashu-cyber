@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -337,4 +337,32 @@ body { background-image:radial-gradient(ellipse at 78% 12%,#1c24151c 0,transpare
   .about-decoration { font-size:210px; bottom:-48px; }
   .contact-section { padding-top:70px; padding-bottom:70px; }
   .contact-section h2 { font-size:50px; letter-spacing:-2.5px; }
+}
+
+
+/* Editorial typography: expressive serif display, restrained sans body, mono labels */
+body { font-family:'Manrope',sans-serif; font-weight:400; letter-spacing:-.015em; }
+.brand,.nav-links,.nav-right,.button-primary,.button-secondary,.quick-item,.service-card h3,.service-card p,.service-link,.about-content p,.contact-section>div:first-child>p,.detail-hero>p,.detail-description,.detail-list-item,.detail-sidebar>p,.apply-box p,.footer { font-family:'Manrope',sans-serif; }
+.hero h1,.section-heading h2,.about-content h2,.contact-section h2,.detail-hero h1,.detail-main h2,.detail-block h3,.detail-sidebar h3,.detail-footer h2,.not-found h1 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; letter-spacing:-.035em; line-height:.94; }
+.hero h1 { font-size:clamp(76px,8.2vw,116px); letter-spacing:-.045em; line-height:.86; }
+.hero h1 span,.section-heading h2 span,.about-content h2 span,.contact-section h2 span,.detail-hero h1 span,.detail-main h2 span { font-family:'Instrument Serif',Georgia,serif; font-style:italic; font-weight:400; }
+.section-heading h2,.about-content h2,.contact-section h2 { font-size:clamp(58px,6.2vw,82px); line-height:.92; letter-spacing:-.04em; }
+.detail-hero h1 { font-size:clamp(70px,8vw,105px); line-height:.92; }
+.detail-main h2 { font-size:54px; }
+.detail-block h3,.detail-sidebar h3 { font-size:27px; }
+.eyebrow,.about-label,.about-overline,.visual-topline,.visual-bottomline,.desk-kicker,.service-top,.service-tag,.detail-label { font-family:'DM Mono',monospace; font-weight:400; letter-spacing:.08em; }
+.eyebrow { font-size:9px; }
+.about-overline { font-size:9px !important; }
+.nav-links a,.nav-cta,.button-primary,.button-secondary { font-size:12px; letter-spacing:-.01em; }
+.hero-description { font-size:15px; line-height:1.9; letter-spacing:-.02em; max-width:430px; }
+.desk-heading strong { font-family:'Instrument Serif',Georgia,serif; font-size:clamp(34px,3.8vw,48px); font-weight:400; line-height:.98; letter-spacing:-.025em; }
+.service-card h3 { font-size:21px; font-weight:600; letter-spacing:-.045em; }
+.service-card p,.section-intro p { font-size:12px; line-height:1.85; letter-spacing:-.01em; }
+.service-link { font-weight:600; }
+.brand-name { font-family:'DM Mono',monospace; font-size:12px; letter-spacing:.07em; }
+@media(max-width:650px) {
+ .hero h1 { font-size:clamp(68px,16vw,92px); letter-spacing:-.045em; }
+ .section-heading h2,.about-content h2,.contact-section h2 { font-size:58px; letter-spacing:-.04em; }
+ .detail-hero h1 { font-size:clamp(64px,17vw,84px); }
+ .detail-main h2 { font-size:46px; }
 }
