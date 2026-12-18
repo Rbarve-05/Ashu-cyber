@@ -17,7 +17,14 @@ const services = [
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const reduceMotion = useReducedMotion();
-  const reveal = reduceMotion ? {} : { initial: { opacity: 0, y: 54, filter: "blur(7px)" }, whileInView: { opacity: 1, y: 0, filter: "blur(0px)" }, viewport: { once: true, amount: 0.12 }, transition: { duration: 1.05, ease: [0.22, 1, 0.36, 1] } };
+  const reveal = reduceMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 36 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, amount: 0.18 },
+        transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
+      };
   return (
     <main>
       <header className="navbar">
@@ -29,14 +36,14 @@ export default function Home() {
       </header>
 
       <section className="hero">
-        <motion.div className="hero-content" initial={reduceMotion ? false : { opacity: 0, y: 55, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}>
+        <motion.div className="hero-content" initial={reduceMotion ? false : { opacity: 0, y: 42 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
           <div className="eyebrow"><span className="status-dot" /> YOUR LOCAL DIGITAL SERVICE CENTRE</div>
           <h1>Important work.<br /><span>Made easier.</span></h1>
           <p className="hero-description">Forms, documents and everyday digital tasks can get complicated. Get clear, helpful assistance with the work that matters.</p>
           <div className="hero-actions"><motion.a href="#services" className="button-primary" whileHover={reduceMotion ? undefined : { y: -4, scale: 1.035 }} whileTap={reduceMotion ? undefined : { scale: 0.97 }}>Browse services <ArrowUpRight size={18} /></motion.a><motion.a href="#contact" className="button-secondary" whileHover={reduceMotion ? undefined : { y: -4 }} whileTap={reduceMotion ? undefined : { scale: 0.97 }}>Speak with us <ArrowDownRight size={18} /></motion.a></div>
           <div className="hero-trust"><ShieldCheck size={17} /><span>Personal guidance, with the next step made clear.</span></div>
         </motion.div>
-        <motion.div {...(reduceMotion ? {} : { initial: { opacity: 0, scale: 0.92, y: 35, filter: "blur(8px)" }, animate: { opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }, transition: { duration: 1.3, delay: 0.2, ease: [0.22, 1, 0.36, 1] } })} className="hero-visual" aria-label="A preview of Ashu Cyber service categories">
+        <motion.div {...(reduceMotion ? {} : { initial: { opacity: 0, scale: 0.96, y: 24 }, animate: { opacity: 1, scale: 1, y: 0 }, transition: { duration: 1, delay: 0.15, ease: [0.22, 1, 0.36, 1] } })} className="hero-visual" aria-label="A preview of Ashu Cyber service categories">
           <div className="visual-topline"><span>THE ASHU CYBER DESK</span><span>EST. / DIGITAL HELP</span></div>
           <div className="desk-heading"><span className="desk-kicker">A LITTLE LESS PAPERWORK.</span><strong>A clearer way<br />to get things done.</strong></div>
           <div className="desk-list">
@@ -48,13 +55,13 @@ export default function Home() {
         </motion.div>
       </section>
 
-      <section className="quick-info" aria-label="Our service commitments">
+      <motion.section {...reveal} className="quick-info" aria-label="Our service commitments">
         <div className="quick-item"><ShieldCheck size={19} /><span>Helpful local assistance</span></div><div className="quick-item"><Clock3 size={19} /><span>Clear next steps</span></div><div className="quick-item"><CheckCircle2 size={19} /><span>Multiple service categories</span></div><div className="quick-item"><MessageCircle size={19} /><span>Personal support</span></div>
       </section>
 
       <motion.section className="services-section" id="services">
         <motion.div className="section-heading" {...reveal}><div><div className="eyebrow"><span className="status-dot" /> SERVICES / 01—06</div><h2>One desk.<br /><span>Many solutions.</span></h2></div><div className="section-intro"><p>From essential paperwork to everyday printing, find the kind of help you need. Select a category to explore the details.</p><span className="intro-rule" /></div></motion.div>
-        <div className="services-grid">{services.map((service) => { const Icon = service.icon; return <motion.div key={service.slug} {...(reduceMotion ? {} : { initial: { opacity: 0, y: 48, scale: 0.96 }, whileInView: { opacity: 1, y: 0, scale: 1 }, viewport: { once: true, amount: 0.1 }, transition: { duration: 0.8, delay: Number(service.number) * 0.09, ease: [0.22, 1, 0.36, 1] }, whileHover: { y: -9, scale: 1.015 }, whileTap: { scale: 0.985 } })}><Link href={`/services/${service.slug}`} className="service-card"><div className="service-top"><span>{service.number} <i>/ 06</i></span><span className="service-tag">{service.tag}</span></div><div className="service-icon"><Icon size={22} strokeWidth={1.6} /></div><h3>{service.title}</h3><p>{service.description}</p><div className="service-link"><span>Explore category</span><ArrowUpRight size={17} /></div></Link></motion.div>; })}</div>
+        <div className="services-grid">{services.map((service) => { const Icon = service.icon; return <motion.div key={service.slug} {...(reduceMotion ? {} : { initial: { opacity: 0, y: 32 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.16 }, transition: { duration: 0.65, delay: (Number(service.number) - 1) * 0.1, ease: [0.22, 1, 0.36, 1] }, whileHover: { y: -6 }, whileTap: { scale: 0.985 } })}><Link href={`/services/${service.slug}`} className="service-card"><div className="service-top"><span>{service.number} <i>/ 06</i></span><span className="service-tag">{service.tag}</span></div><div className="service-icon"><Icon size={22} strokeWidth={1.6} /></div><h3>{service.title}</h3><p>{service.description}</p><div className="service-link"><span>Explore category</span><ArrowUpRight size={17} /></div></Link></motion.div>; })}</div>
       </motion.section>
 
       <motion.section {...reveal} className="about-section" id="about">
