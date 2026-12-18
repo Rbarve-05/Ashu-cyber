@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ServiceRequestForm from "@/components/service-request-form";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Clock3, FileText, MessageCircle, ShieldCheck } from "lucide-react";
 
@@ -111,7 +112,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div id="apply" className="apply-box">
             <h3>Ready to get started?</h3>
             <p>Contact the team to confirm the next steps for this service.</p>
-            <Link href="/#contact" className="button-primary">Contact Ashu Cyber <ArrowUpRight size={17} /></Link>
+            <ServiceRequestForm serviceSlug={slug} serviceTitle={service.title} />
           </div>
         </aside>
       </section>
