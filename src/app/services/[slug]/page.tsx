@@ -84,24 +84,35 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <p>{service.description}</p>
           <a href="#apply" className="service-enquire-button">Enquire about this service <ArrowUpRight size={16} /></a>
         </div>
-        <div className={`detail-art detail-art-${slug}`} aria-hidden="true">
-          <div className="art-orbit art-orbit-one" />
-          <div className="art-orbit art-orbit-two" />
-          <div className="art-crosshair art-crosshair-one" />
-          <div className="art-crosshair art-crosshair-two" />
-          <div className="art-index">AC / 0{Object.keys(services).indexOf(slug) + 1}</div>
-          {slug === "other-services" && <><span className="art-art-node art-art-node-one" /><span className="art-art-node art-art-node-two" /><span className="art-art-node art-art-node-three" /></>}
-          <div className="art-document">
-            <div className="art-doc-top"><span>ASHU CYBER</span><span>VERIFIED PROCESS</span></div>
-            <div className="art-doc-mark"><span /></div>
-            <div className="art-doc-line art-doc-line-wide" />
-            <div className="art-doc-line" />
-            <div className="art-doc-line art-doc-line-short" />
-            <div className="art-doc-foot"><span>SECURE</span><span>01 — 06</span></div>
+        <div className={`service-visual service-visual-${slug}`} aria-label={`${service.title} service overview`}>
+          <div className="service-visual-top">
+            <span>ASHU CYBER</span>
+            <span>IN FOCUS&nbsp; / &nbsp;0{Object.keys(services).indexOf(slug) + 1}</span>
           </div>
-          <div className="art-float art-float-top"><span className="art-live-dot" /> DIGITAL SERVICE</div>
-          <div className="art-float art-float-bottom"><span>01</span> SIMPLE. CLEAR. RELIABLE.</div>
-          <div className="art-glow" />
+          <div className="service-visual-main">
+            <span className="service-visual-kicker">SERVICE DESK</span>
+            <div className="service-visual-word">{({
+              "pan-identity": "PAN",
+              "land-property": "LAND",
+              "online-applications": "FORMS",
+              "print-xerox": "PRINT",
+              "education-jobs": "NEXT",
+              "other-services": "HELP",
+            } as Record<string, string>)[slug]}</div>
+            <div className="service-visual-rule" />
+            <p>{({
+              "pan-identity": "Identity & documentation support",
+              "land-property": "Records, details & property paperwork",
+              "online-applications": "Applications, registrations & forms",
+              "print-xerox": "Print, copy, scan & prepare",
+              "education-jobs": "Learning, admissions & opportunities",
+              "other-services": "Tell us what you need help with",
+            } as Record<string, string>)[slug]}</p>
+          </div>
+          <div className="service-visual-bottom">
+            <span>WHAT WE CAN HELP WITH</span>
+            <div>{service.offerings.slice(0, 3).map((item) => <span key={item}>{item}</span>)}</div>
+          </div>
         </div>
       </section>
 
