@@ -1484,3 +1484,44 @@ body { background-color: var(--sky); }
   .nav-links { background: var(--sky-bright); border-color: var(--line); }
   .nav-links a { color: var(--ocean-ink); }
 }
+
+/* Final art direction — cohesive coastal palette, restrained electric accent */
+:root{--sky:#EDF5F5;--sky-bright:#F7FAF9;--sky-shade:#E2EEEE;--ocean:#356B75;--ocean-deep:#1D4650;--ocean-ink:#18343A;--fluorescent:#50E8F4;--muted:#647D81;--line:#D0E0E1}
+html,body{background:var(--sky);color:var(--ocean-ink)}
+.navbar{background:rgb(237 245 245 / 94%);border-color:#356B7520;box-shadow:0 5px 24px #18343A08}
+.brand,.nav-links a,.mobile-menu{color:var(--ocean-ink)}.brand-light{color:var(--muted)}
+.brand-mark{background:var(--ocean-deep);color:var(--sky-bright)}.brand-mark span{color:var(--fluorescent)}
+.hero{background:radial-gradient(ellipse at 78% 12%,#fff 0%,transparent 42%),linear-gradient(135deg,var(--sky-bright),var(--sky))}
+.hero h1,.services-story-intro h2,.story-copy h3,.section-heading h2,.contact-section h2{color:var(--ocean-ink)}
+.hero h1 span,.services-story-intro h2 span,.section-heading h2 span,.contact-section h2 span{color:var(--ocean)}
+.eyebrow,.hero-description,.hero-trust,.services-story-intro p,.story-copy p,.story-scroll-cue{color:var(--muted)}
+.status-dot{background:var(--ocean);box-shadow:0 0 0 4px #356B7518}
+.button-primary,.nav-cta,.service-enquire-button{background:var(--fluorescent);color:var(--ocean-ink);border:1px solid #18343A12;box-shadow:0 5px 14px #18343A0D}
+.button-primary:hover,.nav-cta:hover,.service-enquire-button:hover{background:#72EDF5;box-shadow:0 8px 20px #18343A14}
+.button-secondary{color:var(--ocean-ink);border-color:#B7CCCE}.button-secondary:hover{background:#FFFFFFA8;border-color:var(--ocean)}
+.hero-visual{background:linear-gradient(150deg,#3F7881 0%,#1D4650 78%);border-color:#FFFFFF24;box-shadow:0 26px 64px #18343A20;color:var(--sky-bright)}
+.visual-topline,.visual-bottomline,.desk-row small{color:#C4D9DB}.visual-bottomline,.desk-kicker,.visual-index{color:var(--fluorescent)}
+.desk-heading strong,.desk-row b{color:#F7FAF9}.desk-row{border-color:#EDF5F526}.desk-row-icon{color:var(--fluorescent);background:#50E8F41A}
+.quick-info,.contact-section{background:var(--sky-shade);border-color:var(--line)}.quick-item{color:var(--ocean-deep)}
+.quick-item svg,.hero-trust svg{color:var(--ocean)}
+.services-story{background:var(--sky)}.service-stories,.service-story{border-color:var(--line)}
+.story-index{color:var(--muted)}.story-index span,.story-category{color:var(--ocean)}.story-index i{background:#B7CCCE}
+.story-link{color:var(--ocean-ink);border-color:var(--ocean)}
+.story-side-mark{background:radial-gradient(circle at 36% 30%,#fff 0%,#E5F0F0 70%,#D7E7E8 100%);border-color:#C2D6D8;box-shadow:0 18px 42px #18343A0A}
+.story-side-mark>span{color:var(--ocean)}.story-orbit,.story-orbit-two{border-color:#356B7530}
+/* Ocean anchors the page in focused areas, not alternating full-width slabs. */
+.service-story:nth-child(even){background:transparent;border-color:var(--line)}
+.service-story:nth-child(even) .story-index,.service-story:nth-child(even) .story-copy p{color:var(--muted)}
+.service-story:nth-child(even) .story-copy h3{color:var(--ocean-ink)}
+.service-story:nth-child(even) .story-category,.service-story:nth-child(even) .story-index span{color:var(--ocean)}
+.service-story:nth-child(even) .story-link{color:var(--ocean-ink);border-color:var(--ocean)}
+.service-story:nth-child(even) .story-side-mark{background:radial-gradient(circle at 36% 30%,#fff 0%,#E5F0F0 70%,#D7E7E8 100%);border-color:#C2D6D8}
+.service-story:nth-child(even) .story-side-mark>span{color:var(--ocean)}
+.about-section{background:linear-gradient(120deg,#1D4650 0%,#2C606A 100%);color:var(--sky-bright)}
+.about-label{color:#C8DCDD}.about-label .status-dot{background:var(--fluorescent)}
+.about-content h2{color:var(--sky-bright)}.about-content h2 span,.about-link{color:var(--fluorescent)}
+.about-content p{color:#C8DCDD}.about-link{border-color:#50E8F480}.about-decoration{color:#EDF5F50A}
+.contact-section h2{color:var(--ocean-ink)}.contact-section>div:first-child>p,.contact-note{color:var(--muted)}
+.footer{background:#18343A;color:#C8DCDD}.footer .brand,.footer .brand-light{color:var(--sky-bright)}
+.footer .brand-mark{background:var(--sky-bright);color:var(--ocean-ink)}.footer .brand-mark span{color:var(--ocean)}
+@media(max-width:650px){.navbar{background:rgb(237 245 245 / 97%)}.nav-links{background:var(--sky-bright);border-color:var(--line)}.nav-links a{color:var(--ocean-ink)}}
