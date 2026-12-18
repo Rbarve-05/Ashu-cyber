@@ -109,12 +109,17 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div className="sidebar-divider" />
           <ShieldCheck size={21} color="#c3f45b" />
           <p>Requirements, availability and charges will be confirmed before work begins.</p>
-          <div id="apply" className="apply-box">
-            <h3>Ready to get started?</h3>
-            <p>Contact the team to confirm the next steps for this service.</p>
-            <ServiceRequestForm serviceSlug={slug} serviceTitle={service.title} />
-          </div>
+
         </aside>
+      </section>
+
+      <section id="apply" className="request-section">
+        <div className="request-section-heading">
+          <span className="detail-label">START A REQUEST</span>
+          <h2>Let's get it <span>done.</span></h2>
+          <p>Share your details and the Ashu Cyber team will contact you about the next steps.</p>
+        </div>
+        <ServiceRequestForm serviceSlug={slug} serviceTitle={service.title} />
       </section>
 
       <footer className="detail-footer" id="contact">
