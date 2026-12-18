@@ -729,3 +729,100 @@ body { font-family:'DM Sans',sans-serif; letter-spacing:0; font-size:14px; }
   }
   .detail-hero > p { font-size: 12px; line-height: 1.75; margin-top: 14px; }
 }
+
+
+/* Service detail hero: quieter typography with more breathing room */
+.detail-hero {
+  min-height: 500px;
+  padding-top: clamp(88px, 9vw, 124px);
+  padding-bottom: clamp(88px, 9vw, 124px);
+  column-gap: clamp(48px, 7vw, 112px);
+}
+.detail-hero-copy { max-width: 540px; }
+.detail-hero h1 {
+  max-width: 520px;
+  font-size: clamp(42px, 4.2vw, 56px);
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+  margin-top: 30px;
+  text-wrap: balance;
+}
+.detail-hero h1 br { display: block; content: ""; margin-bottom: 10px; }
+.detail-hero > p {
+  max-width: 390px;
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 24px 0 30px;
+}
+.detail-hero .button-primary { min-height: 48px; }
+.detail-art { min-height: 320px; height: clamp(320px, 31vw, 390px); }
+@media (max-width: 900px) {
+  .detail-hero { min-height: 0; padding-top: 76px; padding-bottom: 76px; }
+  .detail-hero h1 { font-size: clamp(42px, 5.3vw, 52px); }
+}
+@media (max-width: 650px) {
+  .detail-hero { padding: 64px 5% 56px; gap: 34px; }
+  .detail-hero h1 { font-size: clamp(39px, 9.5vw, 48px); line-height: 1.15; margin-top: 22px; }
+  .detail-hero h1 br { margin-bottom: 6px; }
+  .detail-hero > p { font-size: 12px; line-height: 1.85; margin: 18px 0 24px; }
+}
+
+/* Give each service its own visual language instead of repeating one document graphic. */
+/* PAN & identity: clean identity-card treatment */
+.detail-art-pan-identity .art-document {
+  width: 250px; height: 174px; border-radius: 9px; transform: translate(-50%,-50%) rotate(-4deg);
+  padding: 15px; background: linear-gradient(135deg,#f7f7ed,#dce5d1);
+}
+.detail-art-pan-identity .art-doc-mark { height: 52px; width: 52px; border-radius: 50%; margin: 12px 0; float: left; }
+.detail-art-pan-identity .art-doc-mark span { width: 22px; height: 22px; }
+.detail-art-pan-identity .art-doc-line { margin-left: 66px; width: 55%; }
+.detail-art-pan-identity .art-doc-line-wide { width: 68%; }
+.detail-art-pan-identity .art-doc-foot { bottom: 12px; }
+
+/* Land & property: parcel-map grid and survey boundaries */
+.detail-art-land-property {
+  background:
+    linear-gradient(90deg,#c7f36a12 1px,transparent 1px),
+    linear-gradient(#c7f36a12 1px,transparent 1px),
+    radial-gradient(ellipse at 52% 48%,#526d282b 0%,#151a11 48%,#0d100c 100%);
+  background-size: 24px 24px,24px 24px,auto;
+}
+.detail-art-land-property .art-document { background: #e9eddf; transform: translate(-50%,-50%) rotate(3deg); }
+.detail-art-land-property .art-doc-mark { border: 0; background: linear-gradient(135deg,#dce7cf,#c6d9b1); }
+.detail-art-land-property .art-doc-mark span { width: 62px; height: 44px; border-radius: 0; transform: rotate(18deg); border: 1px dashed #667d4c; box-shadow: 0 0 0 8px #80905f12; }
+.detail-art-land-property .art-orbit-one { border-radius: 2px; transform: translate(-50%,-50%) rotate(35deg); }
+.detail-art-land-property .art-orbit-two { border-radius: 2px; transform: translate(-50%,-50%) rotate(-28deg); }
+
+/* Online applications: compact digital form panel */
+.detail-art-online-applications .art-document { width: 230px; height: 270px; border-radius: 5px; transform: translate(-50%,-50%) rotate(0); }
+.detail-art-online-applications .art-doc-mark { height: 42px; margin: 12px 0; place-items: center start; padding-left: 12px; background: #e1e9d8; }
+.detail-art-online-applications .art-doc-mark span { width: 18px; height: 18px; border-radius: 3px; box-shadow: 25px 0 0 -1px #80905f, 25px 0 0 0 #80905f; }
+.detail-art-online-applications .art-doc-line { height: 6px; border-radius: 3px; margin: 11px 0; }
+.detail-art-online-applications .art-doc-foot { color: #526b39; }
+
+/* Print & Xerox: offset paper stack and crisp print marks */
+.detail-art-print-xerox .art-document {
+  border-radius: 1px; transform: translate(-50%,-50%) rotate(-7deg);
+  box-shadow: 9px 9px 0 #aeb99f, 18px 18px 0 #758365, 0 24px 55px #0009;
+}
+.detail-art-print-xerox .art-doc-mark { background: repeating-linear-gradient(0deg,#dfe6d5 0 5px,#c9d4bd 5px 6px); }
+.detail-art-print-xerox .art-doc-mark span { width: 54px; height: 54px; border-radius: 2px; border: 2px solid #80905f; box-shadow: none; }
+.detail-art-print-xerox .art-orbit-one,.detail-art-print-xerox .art-orbit-two { border-radius: 0; border-style: dashed; }
+
+/* Education & jobs: certificate-style paper with seal */
+.detail-art-education-jobs .art-document { width: 245px; height: 220px; border: 5px double #9eaa8e; transform: translate(-50%,-50%) rotate(2deg); }
+.detail-art-education-jobs .art-doc-mark { height: 58px; background: transparent; border: 1px solid #aab49b; }
+.detail-art-education-jobs .art-doc-mark span { width: 38px; height: 38px; border: 2px solid #8a9c6b; box-shadow: 0 0 0 4px #80905f15; }
+.detail-art-education-jobs .art-doc-line { margin-left: auto; margin-right: auto; }
+.detail-art-education-jobs .art-doc-line-wide { width: 82%; }
+.detail-art-education-jobs .art-doc-line-short { width: 35%; }
+
+/* Other services: abstract connected service nodes, not a paper document */
+.detail-art-other-services .art-document { display: none; }
+.detail-art-other-services .art-orbit-one { width: 150px; height: 150px; border-width: 2px; }
+.detail-art-other-services .art-orbit-two { width: 250px; height: 250px; border-style: solid; }
+.detail-art-other-services .art-art-node { display: block; position: absolute; z-index: 3; width: 54px; height: 54px; border: 1px solid #c7f36a88; background: #c7f36a18; box-shadow: 0 0 35px #c7f36a20; }
+.detail-art-other-services .art-art-node-one { left: 25%; top: 25%; }
+.detail-art-other-services .art-art-node-two { right: 22%; top: 33%; border-radius: 50%; }
+.detail-art-other-services .art-art-node-three { left: 46%; bottom: 16%; transform: rotate(45deg); }
+.detail-art-other-services .art-float-top { top: 12%; }
