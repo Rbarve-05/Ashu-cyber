@@ -84,35 +84,19 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <p>{service.description}</p>
           <a href="#apply" className="service-enquire-button">Enquire about this service <ArrowUpRight size={16} /></a>
         </div>
-        <div className={`service-visual service-visual-${slug}`} aria-label={`${service.title} service overview`}>
-          <div className="service-visual-top">
-            <span>ASHU CYBER</span>
-            <span>IN FOCUS&nbsp; / &nbsp;0{Object.keys(services).indexOf(slug) + 1}</span>
+        <div className="service-quick-list">
+          <div className="service-quick-heading">
+            <span className="detail-label">AVAILABLE ASSISTANCE</span>
+            <span className="service-quick-count">0{service.offerings.length} SERVICES</span>
           </div>
-          <div className="service-visual-main">
-            <span className="service-visual-kicker">SERVICE DESK</span>
-            <div className="service-visual-word">{({
-              "pan-identity": "PAN",
-              "land-property": "LAND",
-              "online-applications": "FORMS",
-              "print-xerox": "PRINT",
-              "education-jobs": "NEXT",
-              "other-services": "HELP",
-            } as Record<string, string>)[slug]}</div>
-            <div className="service-visual-rule" />
-            <p>{({
-              "pan-identity": "Identity & documentation support",
-              "land-property": "Records, details & property paperwork",
-              "online-applications": "Applications, registrations & forms",
-              "print-xerox": "Print, copy, scan & prepare",
-              "education-jobs": "Learning, admissions & opportunities",
-              "other-services": "Tell us what you need help with",
-            } as Record<string, string>)[slug]}</p>
-          </div>
-          <div className="service-visual-bottom">
-            <span>WHAT WE CAN HELP WITH</span>
-            <div>{service.offerings.slice(0, 3).map((item) => <span key={item}>{item}</span>)}</div>
-          </div>
+          <ul>
+            {service.offerings.map((item, index) => (
+              <li key={item}>
+                <span className="service-quick-number">0{index + 1}</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
