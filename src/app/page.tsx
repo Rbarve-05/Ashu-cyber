@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, FileText, Fingerprint, MapPinned, Printer, GraduationCap, Search, Menu, MessageCircle, ShieldCheck, Clock3, CheckCircle2, X, ScanLine, ClipboardList, ChevronRight } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabase/client";
 import { motion, useReducedMotion } from "motion/react";
 
-const services = [
+const fallbackServices = [
   { number: "01", slug: "pan-identity", title: "PAN & Identity", description: "Assistance with PAN applications, corrections and identity-related documentation.", icon: Fingerprint, tag: "IDENTITY" },
   { number: "02", slug: "land-property", title: "Land & Property", description: "Help accessing land records, 7/12 extracts and property documentation.", icon: MapPinned, tag: "DOCUMENTS" },
   { number: "03", slug: "online-applications", title: "Online Applications", description: "Support with eligible government forms, registrations and online applications.", icon: FileText, tag: "ONLINE" },
@@ -16,6 +17,55 @@ const services = [
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [services, setServices] = useState(fallbackServices);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadServices() {
+      const { data, error } = await supabase
+        .from("services")
+        .select("slug, name, short_description, is_active, sort_order")
+        .eq("is_active", true)
+        .order("sort_order", { ascending: true });
+
+      if (error) {
+        console.error("Could not load services from Supabase:", error.message);
+        return;
+      }
+
+      if (!active || !data?.length) return;
+
+      const iconBySlug: Record<string, typeof Fingerprint> = {
+        "pan-identity": Fingerprint,
+        "land-property": MapPinned,
+        "online-applications": FileText,
+        "print-xerox": Printer,
+        "education-jobs": GraduationCap,
+        "other-services": Search,
+      };
+      const tagBySlug: Record<string, string> = {
+        "pan-identity": "IDENTITY",
+        "land-property": "DOCUMENTS",
+        "online-applications": "ONLINE",
+        "print-xerox": "PRINT",
+        "education-jobs": "STUDENT",
+        "other-services": "MORE",
+      };
+
+      setServices(data.map((service, index) => ({
+        number: String(index + 1).padStart(2, "0"),
+        slug: service.slug,
+        title: service.name?.en || service.name?.mr || service.name?.hi || "Digital service",
+        description: service.short_description?.en || service.short_description?.mr || service.short_description?.hi || "",
+        icon: iconBySlug[service.slug] || FileText,
+        tag: tagBySlug[service.slug] || "SERVICE",
+      })));
+    }
+
+    loadServices();
+    return () => { active = false; };
+  }, []);
   const reduceMotion = useReducedMotion();
   const reveal = reduceMotion
     ? {}
