@@ -78,10 +78,30 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       </header>
 
       <section className="detail-hero">
-        <div className="eyebrow"><span className="status-dot" /> ASHU CYBER / SERVICES</div>
-        <h1>{service.title}<br /><span>Made simpler.</span></h1>
-        <p>{service.description}</p>
-        <a href="#apply" className="button-primary">Enquire about this service <ArrowUpRight size={18} /></a>
+        <div className="detail-hero-copy">
+          <div className="eyebrow"><span className="status-dot" /> ASHU CYBER / SERVICES</div>
+          <h1>{service.title}<br /><span>Made simpler.</span></h1>
+          <p>{service.description}</p>
+          <a href="#apply" className="button-primary">Enquire about this service <ArrowUpRight size={18} /></a>
+        </div>
+        <div className={`detail-art detail-art-${slug}`} aria-hidden="true">
+          <div className="art-orbit art-orbit-one" />
+          <div className="art-orbit art-orbit-two" />
+          <div className="art-crosshair art-crosshair-one" />
+          <div className="art-crosshair art-crosshair-two" />
+          <div className="art-index">AC / 0{Object.keys(services).indexOf(slug) + 1}</div>
+          <div className="art-document">
+            <div className="art-doc-top"><span>ASHU CYBER</span><span>VERIFIED PROCESS</span></div>
+            <div className="art-doc-mark"><span /></div>
+            <div className="art-doc-line art-doc-line-wide" />
+            <div className="art-doc-line" />
+            <div className="art-doc-line art-doc-line-short" />
+            <div className="art-doc-foot"><span>SECURE</span><span>01 — 06</span></div>
+          </div>
+          <div className="art-float art-float-top"><span className="art-live-dot" /> DIGITAL SERVICE</div>
+          <div className="art-float art-float-bottom"><span>01</span> SIMPLE. CLEAR. RELIABLE.</div>
+          <div className="art-glow" />
+        </div>
       </section>
 
       <section id="apply" className="request-section">
