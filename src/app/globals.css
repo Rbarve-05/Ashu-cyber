@@ -699,3 +699,33 @@ body { font-family:'DM Sans',sans-serif; letter-spacing:0; font-size:14px; }
 @keyframes document-arrive { from { opacity:0; transform:translate(-50%,-46%) rotate(-1deg); } to { opacity:1; transform:translate(-50%,-50%) rotate(-5deg); } }
 @keyframes orbit-turn { to { transform:translate(-50%,-50%) rotate(360deg); } }
 @keyframes glow-breathe { from { opacity:.45; transform:scale(.85); } to { opacity:1; transform:scale(1.15); } }
+
+
+/* Service detail hero: calmer, more balanced type scale */
+.detail-hero-copy { max-width: 620px; }
+.detail-hero h1 {
+  max-width: 600px;
+  font-size: clamp(46px, 5.1vw, 64px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  margin-top: 22px;
+  text-wrap: balance;
+}
+.detail-hero > p {
+  max-width: 440px;
+  font-size: 13px;
+  line-height: 1.75;
+  margin: 17px 0 24px;
+}
+.detail-hero .eyebrow { font-size: 9px; }
+@media (max-width: 900px) {
+  .detail-hero h1 { font-size: clamp(45px, 6.5vw, 58px); }
+}
+@media (max-width: 650px) {
+  .detail-hero h1 {
+    font-size: clamp(42px, 10.5vw, 54px);
+    line-height: 1.06;
+    margin-top: 18px;
+  }
+  .detail-hero > p { font-size: 12px; line-height: 1.75; margin-top: 14px; }
+}
