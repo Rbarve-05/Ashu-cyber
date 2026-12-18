@@ -90,6 +90,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div className="art-crosshair art-crosshair-one" />
           <div className="art-crosshair art-crosshair-two" />
           <div className="art-index">AC / 0{Object.keys(services).indexOf(slug) + 1}</div>
+          {slug === "other-services" && <><span className="art-art-node art-art-node-one" /><span className="art-art-node art-art-node-two" /><span className="art-art-node art-art-node-three" /></>}
           <div className="art-document">
             <div className="art-doc-top"><span>ASHU CYBER</span><span>VERIFIED PROCESS</span></div>
             <div className="art-doc-mark"><span /></div>
