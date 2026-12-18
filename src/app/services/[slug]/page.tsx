@@ -80,9 +80,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="detail-hero">
         <div className="detail-hero-copy">
           <div className="eyebrow"><span className="status-dot" /> ASHU CYBER / SERVICES</div>
-          <h1>{service.title}<br /><span>Made simpler.</span></h1>
+          <h1>{service.title}</h1>
           <p>{service.description}</p>
-          <a href="#apply" className="button-primary">Enquire about this service <ArrowUpRight size={18} /></a>
+          <a href="#apply" className="service-enquire-button">Enquire about this service <ArrowUpRight size={16} /></a>
         </div>
         <div className={`detail-art detail-art-${slug}`} aria-hidden="true">
           <div className="art-orbit art-orbit-one" />
