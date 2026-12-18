@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, FileText, Fingerprint, MapPinned, Printer, GraduationCap, Search, Menu, MessageCircle, ShieldCheck, Clock3, CheckCircle2, X, ScanLine, ClipboardList, ChevronRight } from "lucide-react";
 import { useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 
 const services = [
   { number: "01", slug: "pan-identity", title: "PAN & Identity", description: "Assistance with PAN applications, corrections and identity-related documentation.", icon: Fingerprint, tag: "IDENTITY" },
@@ -15,6 +16,8 @@ const services = [
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const reveal = reduceMotion ? {} : { initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.18 }, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } };
   return (
     <main>
       <header className="navbar">
@@ -26,14 +29,14 @@ export default function Home() {
       </header>
 
       <section className="hero">
-        <div className="hero-content">
+        <motion.div className="hero-content" initial={reduceMotion ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, ease: "easeOut" }}>
           <div className="eyebrow"><span className="status-dot" /> YOUR LOCAL DIGITAL SERVICE CENTRE</div>
           <h1>Important work.<br /><span>Made easier.</span></h1>
           <p className="hero-description">Forms, documents and everyday digital tasks can get complicated. Get clear, helpful assistance with the work that matters.</p>
           <div className="hero-actions"><a href="#services" className="button-primary">Browse services <ArrowUpRight size={18} /></a><a href="#contact" className="button-secondary">Speak with us <ArrowDownRight size={18} /></a></div>
           <div className="hero-trust"><ShieldCheck size={17} /><span>Personal guidance, with the next step made clear.</span></div>
-        </div>
-        <div className="hero-visual" aria-label="A preview of Ashu Cyber service categories">
+        </motion.div>
+        <motion.div {...(reduceMotion ? {} : { initial: { opacity: 0, scale: 0.97, y: 16 }, animate: { opacity: 1, scale: 1, y: 0 }, transition: { duration: 0.9, delay: 0.12, ease: "easeOut" } })} className="hero-visual" aria-label="A preview of Ashu Cyber service categories">
           <div className="visual-topline"><span>THE ASHU CYBER DESK</span><span>EST. / DIGITAL HELP</span></div>
           <div className="desk-heading"><span className="desk-kicker">A LITTLE LESS PAPERWORK.</span><strong>A clearer way<br />to get things done.</strong></div>
           <div className="desk-list">
@@ -42,28 +45,28 @@ export default function Home() {
             <div className="desk-row"><span className="desk-row-icon"><ClipboardList size={17}/></span><span><b>Records & certificates</b><small>Guidance with documents</small></span><ChevronRight size={16}/></div>
           </div>
           <div className="visual-bottomline"><span>ONE LOCAL DESK. MANY EVERYDAY TASKS.</span><span className="visual-index">01 / 03</span></div><div className="visual-stamp">A<span>.</span></div>
-        </div>
+        </motion.div>
       </section>
 
       <section className="quick-info" aria-label="Our service commitments">
         <div className="quick-item"><ShieldCheck size={19} /><span>Helpful local assistance</span></div><div className="quick-item"><Clock3 size={19} /><span>Clear next steps</span></div><div className="quick-item"><CheckCircle2 size={19} /><span>Multiple service categories</span></div><div className="quick-item"><MessageCircle size={19} /><span>Personal support</span></div>
       </section>
 
-      <section className="services-section" id="services">
-        <div className="section-heading"><div><div className="eyebrow"><span className="status-dot" /> SERVICES / 01—06</div><h2>One desk.<br /><span>Many solutions.</span></h2></div><div className="section-intro"><p>From essential paperwork to everyday printing, find the kind of help you need. Select a category to explore the details.</p><span className="intro-rule" /></div></div>
-        <div className="services-grid">{services.map((service) => { const Icon = service.icon; return <Link href={`/services/${service.slug}`} className="service-card" key={service.slug}><div className="service-top"><span>{service.number} <i>/ 06</i></span><span className="service-tag">{service.tag}</span></div><div className="service-icon"><Icon size={22} strokeWidth={1.6} /></div><h3>{service.title}</h3><p>{service.description}</p><div className="service-link"><span>Explore category</span><ArrowUpRight size={17} /></div></Link>; })}</div>
-      </section>
+      <motion.section className="services-section" id="services">
+        <motion.div className="section-heading" {...reveal}><div><div className="eyebrow"><span className="status-dot" /> SERVICES / 01—06</div><h2>One desk.<br /><span>Many solutions.</span></h2></div><div className="section-intro"><p>From essential paperwork to everyday printing, find the kind of help you need. Select a category to explore the details.</p><span className="intro-rule" /></div></motion.div>
+        <div className="services-grid">{services.map((service) => { const Icon = service.icon; return <motion.div key={service.slug} {...(reduceMotion ? {} : { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.15 }, transition: { duration: 0.5, delay: Number(service.number) * 0.045, ease: "easeOut" }, whileHover: { y: -5 } })}><Link href={`/services/${service.slug}`} className="service-card"><div className="service-top"><span>{service.number} <i>/ 06</i></span><span className="service-tag">{service.tag}</span></div><div className="service-icon"><Icon size={22} strokeWidth={1.6} /></div><h3>{service.title}</h3><p>{service.description}</p><div className="service-link"><span>Explore category</span><ArrowUpRight size={17} /></div></Link></motion.div>; })}</div>
+      </motion.section>
 
-      <section className="about-section" id="about">
+      <motion.section {...reveal} className="about-section" id="about">
         <div className="about-label"><span className="status-dot" /> THE ASHU CYBER APPROACH</div>
         <div className="about-content"><p className="about-overline">GOOD SERVICE STARTS WITH CLARITY.</p><h2>Less confusion.<br /><span>More confidence.</span></h2><p>Not sure which form to fill or which documents to carry? Start with a conversation. We aim to explain the process, help you prepare, and make your next step easier.</p><a href="#contact" className="about-link">Talk to our team <ArrowUpRight size={18} /></a></div>
         <div className="about-decoration" aria-hidden="true">A<span>.</span></div><div className="about-side-note">LOCAL SUPPORT<br/>FOR EVERYDAY DIGITAL WORK</div>
-      </section>
+      </motion.section>
 
-      <section className="contact-section" id="contact">
+      <motion.section {...reveal} className="contact-section" id="contact">
         <div><div className="eyebrow"><span className="status-dot" /> START WITH A CONVERSATION</div><h2>Let&apos;s get your<br /><span>work moving.</span></h2><p>Tell us what you need. We can help confirm whether the service is available and explain the documents and charges involved.</p></div>
         <div className="contact-actions"><a href="#services" className="button-primary"><MessageCircle size={17} /> Explore available services</a><span className="contact-note">Phone, WhatsApp and shop address will be published once confirmed by the owner.</span></div>
-      </section>
+      </motion.section>
       <footer className="footer"><Link href="/" className="brand"><span className="brand-mark">A<span>.</span></span><span className="brand-name">ASHU<span className="brand-light">CYBER</span></span></Link><span>Digital assistance, with a human touch.</span><span>© 2026 Ashu Cyber</span></footer>
     </main>
   );
