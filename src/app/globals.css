@@ -945,3 +945,114 @@ body { font-family:'DM Sans',sans-serif; letter-spacing:0; font-size:14px; }
   .detail-hero .service-enquire-button { margin-top: 23px; }
   .detail-art { min-height: 270px; height: 270px; }
 }
+
+
+/* Editorial service hero — remove synthetic floating-card artwork */
+.detail-hero {
+  min-height: 650px;
+  padding: 112px 8% 104px;
+  grid-template-columns: minmax(0, .9fr) minmax(390px, 1.1fr);
+  gap: clamp(64px, 8vw, 124px);
+  align-items: center;
+}
+.detail-hero-copy { max-width: 520px; }
+.detail-hero .eyebrow {
+  margin: 0;
+  font: 500 10px/1.4 'DM Mono', monospace;
+  letter-spacing: .16em;
+  color: #a5aa9c;
+}
+.detail-hero h1 {
+  margin: 38px 0 0;
+  max-width: 520px;
+  font: 400 clamp(48px, 5.1vw, 68px)/.99 'Newsreader', serif;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.detail-hero > p {
+  max-width: 390px;
+  margin: 28px 0 0;
+  color: #aeb2a8;
+  font-size: 15px;
+  line-height: 1.9;
+}
+.detail-hero .service-enquire-button {
+  min-height: 44px;
+  margin-top: 36px;
+  padding: 0 17px;
+  font-size: 12px;
+  border-radius: 3px;
+}
+.service-visual {
+  min-height: 430px;
+  height: 430px;
+  padding: 26px 30px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #34382e;
+  background: #151812;
+}
+.service-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .42;
+  background: linear-gradient(135deg, transparent 0 58%, #c7f36a0b 100%);
+}
+.service-visual-top,.service-visual-bottom { position: relative; z-index: 1; }
+.service-visual-top {
+  display:flex; justify-content:space-between; gap:16px;
+  color:#92998a; font:500 9px/1.4 'DM Mono',monospace; letter-spacing:.13em;
+}
+.service-visual-main { position:relative; z-index:1; padding:12px 0 20px; }
+.service-visual-kicker {
+  color:#c7f36a; font:500 9px/1.4 'DM Mono',monospace; letter-spacing:.18em;
+}
+.service-visual-word {
+  margin: 12px 0 15px;
+  color:#f0f1e9;
+  font:400 clamp(76px,10vw,142px)/.83 'Newsreader',serif;
+  letter-spacing:-.075em;
+}
+.service-visual-rule { width:100%; height:1px; background:#454a3b; }
+.service-visual-main p {
+  max-width:300px; margin-top:15px; color:#aeb4a3;
+  font-size:12px; line-height:1.7;
+}
+.service-visual-bottom {
+  display:grid; grid-template-columns:140px 1fr; gap:22px;
+  padding-top:17px; border-top:1px solid #34382e;
+}
+.service-visual-bottom > span {
+  color:#8f9685; font:500 8px/1.6 'DM Mono',monospace; letter-spacing:.12em;
+}
+.service-visual-bottom div { display:flex; flex-wrap:wrap; gap:7px 16px; }
+.service-visual-bottom div span { color:#d4d8cc; font-size:10px; line-height:1.5; }
+.service-visual-land-property { background:#171a14; }
+.service-visual-land-property .service-visual-word { color:#d5dfc6; }
+.service-visual-online-applications { background:#141916; }
+.service-visual-online-applications .service-visual-word { color:#c7f36a; }
+.service-visual-print-xerox { background:#191a17; }
+.service-visual-print-xerox .service-visual-word { color:#e4e5dd; }
+.service-visual-education-jobs { background:#171914; }
+.service-visual-education-jobs .service-visual-word { color:#d9d9c8; }
+.service-visual-other-services { background:#151a16; }
+.service-visual-other-services .service-visual-word { color:#c7f36a; }
+@media (max-width: 900px) {
+  .detail-hero { min-height:0; padding:88px 7% 82px; grid-template-columns:1fr; gap:54px; }
+  .detail-hero h1 { font-size:clamp(52px,8vw,68px); margin-top:30px; }
+  .service-visual { height:390px; min-height:390px; }
+}
+@media (max-width: 650px) {
+  .detail-hero { padding:68px 6% 62px; gap:38px; }
+  .detail-hero h1 { margin-top:25px; font-size:clamp(46px,12vw,60px); }
+  .detail-hero > p { margin-top:20px; font-size:13px; }
+  .detail-hero .service-enquire-button { margin-top:27px; }
+  .service-visual { min-height:330px; height:330px; padding:20px 18px; }
+  .service-visual-word { font-size:clamp(68px,17vw,100px); }
+  .service-visual-bottom { grid-template-columns:1fr; gap:10px; }
+}
