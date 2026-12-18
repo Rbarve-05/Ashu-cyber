@@ -1056,3 +1056,96 @@ body { font-family:'DM Sans',sans-serif; letter-spacing:0; font-size:14px; }
   .service-visual-word { font-size:clamp(68px,17vw,100px); }
   .service-visual-bottom { grid-template-columns:1fr; gap:10px; }
 }
+
+
+/* Reset the service detail hero to a clear, useful layout */
+.detail-hero {
+  min-height: 0;
+  padding: 104px 8% 88px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(330px, .78fr);
+  align-items: center;
+  gap: clamp(56px, 9vw, 140px);
+}
+.detail-hero-copy { max-width: 600px; }
+.detail-hero .eyebrow {
+  font-size: 10px;
+  letter-spacing: .14em;
+  color: #a3a99a;
+}
+.detail-hero h1 {
+  margin-top: 30px;
+  max-width: 600px;
+  font-family: 'Newsreader', serif;
+  font-size: clamp(46px, 4.6vw, 60px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+.detail-hero > p {
+  max-width: 440px;
+  margin: 22px 0 0;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #b2b6ac;
+}
+.detail-hero .service-enquire-button {
+  margin-top: 30px;
+  min-height: 43px;
+  padding: 0 16px;
+  font-size: 11px;
+}
+.service-quick-list {
+  align-self: center;
+  width: 100%;
+  max-width: 480px;
+  margin-left: auto;
+  padding: 0;
+  border-top: 1px solid #34382f;
+  border-bottom: 1px solid #34382f;
+}
+.service-quick-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding: 0 0 18px;
+}
+.service-quick-heading .detail-label { font-size:9px; letter-spacing:.13em; }
+.service-quick-count {
+  color:#828a7b;
+  font: 9px/1.4 'DM Mono',monospace;
+  letter-spacing:.1em;
+}
+.service-quick-list ul { list-style:none; padding:0; margin:0; }
+.service-quick-list li {
+  display:grid;
+  grid-template-columns:34px 1fr;
+  align-items:center;
+  gap:12px;
+  min-height:58px;
+  border-top:1px solid #292d26;
+  color:#e5e7df;
+  font-size:13px;
+  line-height:1.5;
+}
+.service-quick-number {
+  color:#9aa18e;
+  font:10px/1 'DM Mono',monospace;
+}
+@media (max-width: 900px) {
+  .detail-hero {
+    padding:82px 7% 76px;
+    grid-template-columns:1fr;
+    gap:52px;
+  }
+  .detail-hero h1 { font-size:clamp(46px,7vw,58px); }
+  .service-quick-list { max-width:none; margin:0; }
+}
+@media (max-width: 650px) {
+  .detail-hero { padding:64px 6% 58px; gap:40px; }
+  .detail-hero h1 { margin-top:24px; font-size:clamp(42px,10vw,52px); }
+  .detail-hero > p { margin-top:17px; font-size:13px; }
+  .detail-hero .service-enquire-button { margin-top:24px; }
+  .service-quick-list li { min-height:54px; font-size:12px; }
+}
