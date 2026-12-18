@@ -109,10 +109,42 @@ export default function Home() {
         <div className="quick-item"><ShieldCheck size={19} /><span>Helpful local assistance</span></div><div className="quick-item"><Clock3 size={19} /><span>Clear next steps</span></div><div className="quick-item"><CheckCircle2 size={19} /><span>Multiple service categories</span></div><div className="quick-item"><MessageCircle size={19} /><span>Personal support</span></div>
       </motion.section>
 
-      <motion.section className="services-section" id="services">
-        <motion.div className="section-heading" {...reveal}><div><div className="eyebrow"><span className="status-dot" /> SERVICES / 01—06</div><h2>One desk.<br /><span>Many solutions.</span></h2></div><div className="section-intro"><p>From essential paperwork to everyday printing, find the kind of help you need. Select a category to explore the details.</p><span className="intro-rule" /></div></motion.div>
-        <div className="services-grid">{services.map((service) => { const Icon = service.icon; return <motion.div key={service.slug} {...(reduceMotion ? {} : { initial: { opacity: 0, y: 14, scale: 0.995 }, whileInView: { opacity: 1, y: 0, scale: 1 }, viewport: { once: true, amount: 0.12 }, transition: { duration: 0.85, delay: (Number(service.number) - 1) * 0.055, ease: [0.16, 1, 0.3, 1] }, whileHover: { y: -3 }, whileTap: { scale: 0.995 } })}><Link href={`/services/${service.slug}`} className="service-card"><div className="service-top"><span>{service.number} <i>/ 06</i></span><span className="service-tag">{service.tag}</span></div><div className="service-icon"><Icon size={22} strokeWidth={1.6} /></div><h3>{service.title}</h3><p>{service.description}</p><div className="service-link"><span>Explore category</span><ArrowUpRight size={17} /></div></Link></motion.div>; })}</div>
-      </motion.section>
+      <section className="services-story" id="services">
+        <div className="services-story-intro">
+          <motion.div {...reveal}>
+            <div className="eyebrow"><span className="status-dot" /> SERVICES / 01—06</div>
+            <h2>One desk.<br /><span>Many solutions.</span></h2>
+            <p>Scroll through the services. Each one, clearly explained.</p>
+          </motion.div>
+          <div className="story-scroll-cue"><span className="story-scroll-line" /> SCROLL TO EXPLORE</div>
+        </div>
+        <div className="service-stories">
+          {services.map((service) => {
+            const Icon = service.icon;
+            return (
+              <motion.article
+                key={service.slug}
+                className="service-story"
+                initial={reduceMotion ? false : { opacity: 0, y: 70 }}
+                whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.32 }}
+                transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="story-index"><span>{service.number}</span><i /> <small>06 SERVICES</small></div>
+                <div className="story-copy">
+                  <div className="story-category"><Icon size={17} strokeWidth={1.7} /> {service.tag}</div>
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                  <Link href={`/services/${service.slug}`} className="story-link">Explore this service <ArrowUpRight size={18} /></Link>
+                </div>
+                <motion.div className="story-side-mark" aria-hidden="true" initial={reduceMotion ? false : { opacity: 0, scale: .82, rotate: -8 }} whileInView={reduceMotion ? undefined : { opacity: 1, scale: 1, rotate: 0 }} viewport={{ once: true, amount: .45 }} transition={{ duration: 1, delay: .12, ease: [0.22, 1, 0.36, 1] }}>
+                  <span>{service.number}</span><div className="story-orbit story-orbit-one" /><div className="story-orbit story-orbit-two" />
+                </motion.div>
+              </motion.article>
+            );
+          })}
+        </div>
+      </section>
 
       <motion.section {...reveal} className="about-section" id="about">
         <div className="about-label"><span className="status-dot" /> THE ASHU CYBER APPROACH</div>
