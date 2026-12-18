@@ -57,7 +57,7 @@ export default function Home() {
 
       <motion.section {...reveal} className="quick-info" aria-label="Our service commitments">
         <div className="quick-item"><ShieldCheck size={19} /><span>Helpful local assistance</span></div><div className="quick-item"><Clock3 size={19} /><span>Clear next steps</span></div><div className="quick-item"><CheckCircle2 size={19} /><span>Multiple service categories</span></div><div className="quick-item"><MessageCircle size={19} /><span>Personal support</span></div>
-      </section>
+      </motion.section>
 
       <motion.section className="services-section" id="services">
         <motion.div className="section-heading" {...reveal}><div><div className="eyebrow"><span className="status-dot" /> SERVICES / 01—06</div><h2>One desk.<br /><span>Many solutions.</span></h2></div><div className="section-intro"><p>From essential paperwork to everyday printing, find the kind of help you need. Select a category to explore the details.</p><span className="intro-rule" /></div></motion.div>
