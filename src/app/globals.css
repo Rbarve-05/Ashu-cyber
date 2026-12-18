@@ -826,3 +826,68 @@ body { font-family:'DM Sans',sans-serif; letter-spacing:0; font-size:14px; }
 .detail-art-other-services .art-art-node-two { right: 22%; top: 33%; border-radius: 50%; }
 .detail-art-other-services .art-art-node-three { left: 46%; bottom: 16%; transform: rotate(45deg); }
 .detail-art-other-services .art-float-top { top: 12%; }
+
+
+/* Service detail refinement: calm hierarchy and compact enquiry action */
+.detail-hero {
+  grid-template-columns: minmax(0, .92fr) minmax(320px, 1.08fr);
+  gap: clamp(56px, 8vw, 120px);
+  padding-top: clamp(76px, 8vw, 104px);
+  padding-bottom: clamp(76px, 8vw, 104px);
+}
+.detail-hero-copy { max-width: 500px; }
+.detail-hero .eyebrow {
+  gap: 9px;
+  font-size: 9px;
+  letter-spacing: 1.35px;
+  color: #92998a;
+}
+.detail-hero h1 {
+  max-width: 490px;
+  margin-top: 26px;
+  font-size: clamp(40px, 4vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  font-weight: 500;
+}
+.detail-hero > p {
+  max-width: 370px;
+  margin: 19px 0 25px;
+  color: #a9afa1;
+  font-size: 13px;
+  line-height: 1.85;
+}
+.service-enquire-button {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 0 15px;
+  border: 1px solid #c7f36a;
+  border-radius: 4px;
+  background: #c7f36a;
+  color: #11140c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .005em;
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.service-enquire-button:hover {
+  background: #d7ff85;
+  transform: translateY(-1px);
+  box-shadow: 0 7px 22px #c7f36a20;
+}
+.detail-art { min-width: 0; }
+@media (max-width: 900px) {
+  .detail-hero { grid-template-columns: 1fr; gap: 34px; }
+  .detail-hero-copy { max-width: 600px; }
+  .detail-hero h1 { font-size: clamp(40px, 6vw, 50px); }
+}
+@media (max-width: 650px) {
+  .detail-hero { padding: 58px 5% 48px; gap: 28px; }
+  .detail-hero h1 { font-size: clamp(36px, 9vw, 44px); line-height: 1.14; margin-top: 20px; }
+  .detail-hero > p { font-size: 12px; line-height: 1.8; margin: 15px 0 21px; }
+  .service-enquire-button { min-height: 40px; padding: 0 13px; font-size: 10px; }
+}
