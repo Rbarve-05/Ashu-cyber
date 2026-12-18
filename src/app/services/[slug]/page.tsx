@@ -84,6 +84,15 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <a href="#apply" className="button-primary">Enquire about this service <ArrowUpRight size={18} /></a>
       </section>
 
+      <section id="apply" className="request-section">
+        <div className="request-section-heading">
+          <span className="detail-label">START A REQUEST</span>
+          <h2>Let's get it <span>done.</span></h2>
+          <p>Share your details and the Ashu Cyber team will contact you about the next steps.</p>
+        </div>
+        <ServiceRequestForm serviceSlug={slug} serviceTitle={service.title} />
+      </section>
+
       <section className="detail-content">
         <div className="detail-main">
           <span className="detail-label">ABOUT THIS SERVICE</span>
@@ -111,15 +120,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <p>Requirements, availability and charges will be confirmed before work begins.</p>
 
         </aside>
-      </section>
-
-      <section id="apply" className="request-section">
-        <div className="request-section-heading">
-          <span className="detail-label">START A REQUEST</span>
-          <h2>Let's get it <span>done.</span></h2>
-          <p>Share your details and the Ashu Cyber team will contact you about the next steps.</p>
-        </div>
-        <ServiceRequestForm serviceSlug={slug} serviceTitle={service.title} />
       </section>
 
       <footer className="detail-footer" id="contact">
