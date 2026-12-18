@@ -29,15 +29,6 @@ as $$
   );
 $$;
 
-create table public.profiles (
-  id uuid primary key references auth.users(id) on delete cascade,
-  full_name text,
-  phone text,
-  role text not null default 'customer' check (role in ('customer', 'admin')),
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
-);
-
 create or replace function public.handle_new_user()
 returns trigger
 language plpgsql
