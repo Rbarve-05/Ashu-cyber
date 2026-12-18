@@ -56,7 +56,18 @@ export async function POST(request: NextRequest) {
 
   const { data: service, error: serviceError } = await supabase
     .from("services").select("id").eq("slug", serviceSlug).eq("is_active", true).maybeSingle();
-  if (serviceError || !service) {
+  if (serviceError) {
+    console.error("Service lookup failed:", {
+      message: serviceError.message,
+      code: serviceError.code,
+      details: serviceError.details,
+      hint: serviceError.hint,
+      serviceSlug,
+    });
+    return NextResponse.json({ error: "We couldn't verify this service right now. Please try again shortly." }, { status: 500 });
+  }
+  if (!service) {
+    console.error("Service not found for submitted slug:", serviceSlug);
     return NextResponse.json({ error: "This service is currently unavailable. Please contact the shop." }, { status: 404 });
   }
 
