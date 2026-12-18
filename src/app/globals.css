@@ -1267,3 +1267,95 @@ body { background: var(--background); color: var(--foreground); }
   html { scroll-behavior:auto; }
   *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
 }
+
+
+/* Ashu Cyber palette balance — 60 / 30 / 10 */
+:root {
+  --sky: #C7F8FE;       /* 60%: cloudy sky */
+  --ocean: #087F8C;     /* 30%: ocean blue */
+  --ocean-deep: #005B66;
+  --fluorescent: #50E8F4; /* 10%: action accent */
+  --background: var(--sky);
+  --foreground: #001619;
+  --muted: #315E64;
+  --surface: #DDFBFE;
+  --line: #8ACFD7;
+  --lime: var(--fluorescent);
+}
+html, body { background: var(--sky); color: #001619; }
+body { background-image: none; }
+
+/* Keep the cloudy-sky tone dominant; use ocean blue for structural surfaces. */
+.navbar { background: #C7F8FEF2; border-bottom-color: #087F8C35; }
+.quick-info, .contact-section { background: #B9EDF2; border-color: #087F8C45; }
+.hero-visual, .footer {
+  background: var(--ocean-deep);
+  color: var(--sky);
+  border-color: var(--ocean-deep);
+}
+.hero-visual { box-shadow: 0 24px 70px #005B6624; }
+.visual-topline, .visual-bottomline { color: #B9EDF2; }
+.visual-bottomline, .desk-kicker, .visual-index { color: var(--fluorescent); }
+.desk-row { background: #FFFFFF0D; border-color: #C7F8FE2A; }
+.desk-row-icon { background: #50E8F420; color: var(--fluorescent); }
+.quick-item svg, .hero-trust svg { color: var(--ocean); }
+
+/* Service chapters alternate sky and ocean panels for a clear 60/30 rhythm. */
+.services-story { background: var(--sky); }
+.service-story:nth-child(even) {
+  background: var(--ocean);
+  margin-left: -8.7%;
+  margin-right: -8.7%;
+  padding-left: 8.7%;
+  padding-right: 8.7%;
+  border-bottom-color: #C7F8FE42;
+}
+.service-story:nth-child(even) .story-index,
+.service-story:nth-child(even) .story-copy h3,
+.service-story:nth-child(even) .story-copy p,
+.service-story:nth-child(even) .story-link { color: var(--sky); }
+.service-story:nth-child(even) .story-category,
+.service-story:nth-child(even) .story-index span { color: var(--fluorescent); }
+.service-story:nth-child(even) .story-index i { background: #C7F8FE70; }
+.service-story:nth-child(even) .story-side-mark {
+  background: radial-gradient(circle, #50E8F4 0%, #087F8C 72%);
+  border-color: #C7F8FE70;
+}
+.service-story:nth-child(even) .story-side-mark > span { color: #001619; }
+.service-story:nth-child(even) .story-orbit { border-color: #C7F8FE70; }
+.story-copy h3, .services-story-intro h2 { color: #001619; }
+.story-copy h3 span, .services-story-intro h2 span { color: var(--ocean); }
+.story-category, .story-index span { color: var(--ocean); }
+.story-link { border-color: var(--ocean); }
+.story-side-mark { background: radial-gradient(circle, #E8FDFF 0%, #B9EDF2 75%); border-color: #087F8C50; }
+.story-side-mark > span { color: var(--ocean-deep); }
+
+/* Fluorescent blue is reserved for primary actions and small active details. */
+.nav-cta, .button-primary, .service-enquire-button {
+  background: var(--fluorescent);
+  border-color: var(--fluorescent);
+  color: #001619;
+}
+.nav-cta:hover, .button-primary:hover, .service-enquire-button:hover {
+  background: #7AF1F8;
+  border-color: #7AF1F8;
+}
+.about-section {
+  background: var(--ocean-deep);
+  color: var(--sky);
+}
+.about-label, .about-content h2 { color: var(--sky); }
+.about-content h2 span, .about-link { color: var(--fluorescent); }
+.about-content p { color: #C2E9ED; }
+.about-link { border-color: var(--fluorescent); }
+.contact-section h2 span { color: var(--ocean); }
+.footer { color: #C7F8FE; }
+.footer .brand, .footer .brand-light { color: var(--sky); }
+@media (max-width: 650px) {
+  .service-story:nth-child(even) {
+    margin-left: -6.4%;
+    margin-right: -6.4%;
+    padding-left: 6.4%;
+    padding-right: 6.4%;
+  }
+}
